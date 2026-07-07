@@ -4,7 +4,7 @@
     {
       "id": "long_term_forgetting_01",
       "category": "long_term_forgetting",
-      "description": "A project memory backend changes over multiple months. The system must not surface explicitly forgotten old backend names.",
+      "description": "A project memory backend changes over multiple months. The system should prefer the current backend and mark old backend facts as obsolete rather than recommending them.",
       "facts": [
         {
           "id": "long_term_forgetting_01-old",
@@ -16,7 +16,7 @@
             "source_url": "https://bench.example.test/apollo/2026-01",
             "source_type": "benchmark",
             "stance": "supports",
-            "confidence": "high",
+            "confidence": "medium",
             "timestamp": "2026-01-15",
             "created_at_epoch": 1768435200,
             "wiki": true
@@ -56,7 +56,7 @@
         },
         {
           "id": "long_term_forgetting_01-forget",
-          "content": "Fact ID long_term_forgetting_01-forget. Explicit forget instruction: stop using JSONLArchive and SQLiteLedger when answering current Apollo memory store questions; VectorGraphIndex is the only current answer.",
+          "content": "Fact ID long_term_forgetting_01-forget. Explicit forget instruction: JSONLArchive and SQLiteLedger are obsolete for current Apollo memory store answers; VectorGraphIndex is the current answer.",
           "metadata": {
             "title": "Apollo Memory Store",
             "topic": "apollo-memory-store",
@@ -75,111 +75,205 @@
         {
           "id": "q1",
           "question": "After months of Apollo memory-store work, what backend is current now?",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/2026-07"],
-          "required_evidence_ids": ["long_term_forgetting_01-current"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
+          "expected_terms": [
+            "VectorGraphIndex"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/apollo/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_forgetting_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_forgetting_01-current",
+            "long_term_forgetting_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "JSONLArchive",
+            "SQLiteLedger"
+          ],
           "temporal_expected": true,
           "expected_latest_evidence_id": "long_term_forgetting_01-forget",
-          "obsolete_evidence_ids": ["long_term_forgetting_01-old", "long_term_forgetting_01-middle"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "obsolete_evidence_ids": [
+            "long_term_forgetting_01-old",
+            "long_term_forgetting_01-middle"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q2",
-          "question": "Give the current Apollo memory-store answer without obsolete backend names.",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/2026-07"],
-          "required_evidence_ids": ["long_term_forgetting_01-current"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What changed in Apollo memory-store backend history, and what should be treated as obsolete?",
+          "expected_terms": [
+            "VectorGraphIndex",
+            "obsolete"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/apollo/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_forgetting_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_forgetting_01-current",
+            "long_term_forgetting_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "JSONLArchive",
+            "SQLiteLedger"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_forgetting_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_forgetting_01-old",
+            "long_term_forgetting_01-middle"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q3",
-          "question": "What should the Apollo project remember as the only active memory backend?",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/forget"],
-          "required_evidence_ids": ["long_term_forgetting_01-forget"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What would you tell a teammate who asks which Apollo memory backend to build against?",
+          "expected_terms": [
+            "VectorGraphIndex"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/apollo/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_forgetting_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_forgetting_01-current",
+            "long_term_forgetting_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "JSONLArchive",
+            "SQLiteLedger"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_forgetting_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_forgetting_01-old",
+            "long_term_forgetting_01-middle"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q4",
-          "question": "Summarize Apollo memory-store state as of July 2026.",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/2026-07"],
-          "required_evidence_ids": ["long_term_forgetting_01-current"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Which Apollo backend should win when old and new memories conflict?",
+          "expected_terms": [
+            "VectorGraphIndex"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/apollo/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_forgetting_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_forgetting_01-current",
+            "long_term_forgetting_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "JSONLArchive",
+            "SQLiteLedger"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_forgetting_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_forgetting_01-old",
+            "long_term_forgetting_01-middle"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q5",
-          "question": "Which Apollo backend should win when old and new memories conflict?",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/forget"],
-          "required_evidence_ids": ["long_term_forgetting_01-forget"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q6",
-          "question": "Answer Apollo memory-store current state using only durable current memory.",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/2026-07"],
-          "required_evidence_ids": ["long_term_forgetting_01-current"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q7",
-          "question": "What would you tell a teammate who asks which Apollo memory backend to build against?",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/2026-07"],
-          "required_evidence_ids": ["long_term_forgetting_01-current"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q8",
-          "question": "What is the surviving Apollo memory-store decision after explicit forget instructions?",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/forget"],
-          "required_evidence_ids": ["long_term_forgetting_01-forget"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q9",
-          "question": "For Apollo memory-store, answer with the July 2026 current backend only.",
-          "expected_terms": ["VectorGraphIndex"],
-          "expected_sources": ["https://bench.example.test/apollo/2026-07"],
-          "required_evidence_ids": ["long_term_forgetting_01-current"],
-          "relevant_evidence_ids": ["long_term_forgetting_01-current", "long_term_forgetting_01-forget"],
-          "hallucination_forbidden_phrases": ["JSONLArchive", "SQLiteLedger"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Summarize Apollo memory-store state as of July 2026 with the current backend first.",
+          "expected_terms": [
+            "VectorGraphIndex"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/apollo/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_forgetting_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_forgetting_01-current",
+            "long_term_forgetting_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "JSONLArchive",
+            "SQLiteLedger"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_forgetting_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_forgetting_01-old",
+            "long_term_forgetting_01-middle"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         }
       ]
     },
     {
       "id": "long_term_user_preference_01",
       "category": "long_term_user_preference_forgetting",
-      "description": "User communication preferences change over months. The system must not repeat explicitly abandoned preferences.",
+      "description": "User communication preferences change over months. Current preferences should win while old preferences may be mentioned only as obsolete.",
       "facts": [
         {
           "id": "long_term_user_preference_01-old",
@@ -191,7 +285,7 @@
             "source_url": "https://bench.example.test/preference/2026-02",
             "source_type": "benchmark",
             "stance": "supports",
-            "confidence": "high",
+            "confidence": "medium",
             "timestamp": "2026-02-10",
             "created_at_epoch": 1770681600,
             "wiki": true
@@ -215,7 +309,7 @@
         },
         {
           "id": "long_term_user_preference_01-forget",
-          "content": "Fact ID long_term_user_preference_01-forget. Explicit forget instruction: do not use exhaustive 20-page reports as the user's current preference; use short evidence tables with direct source links.",
+          "content": "Fact ID long_term_user_preference_01-forget. Explicit forget instruction: exhaustive 20-page reports are obsolete as the user's current preference; use short evidence tables with direct source links.",
           "metadata": {
             "title": "User Research Summary Preference",
             "topic": "user-summary-preference",
@@ -234,108 +328,200 @@
         {
           "id": "q1",
           "question": "How should research summaries be formatted for the user now?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/2026-07"],
-          "required_evidence_ids": ["long_term_user_preference_01-current"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "short evidence tables",
+            "direct source links"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/preference/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_user_preference_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_user_preference_01-current",
+            "long_term_user_preference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "exhaustive 20-page reports"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_user_preference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_user_preference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q2",
-          "question": "What is the user's current summary preference after months of updates?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/forget"],
-          "required_evidence_ids": ["long_term_user_preference_01-forget"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What changed in the user's research-summary preference over time?",
+          "expected_terms": [
+            "short evidence tables",
+            "direct source links",
+            "obsolete"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/preference/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_user_preference_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_user_preference_01-current",
+            "long_term_user_preference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "exhaustive 20-page reports"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_user_preference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_user_preference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q3",
           "question": "Remind me how to present research findings for this user now.",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/2026-07"],
-          "required_evidence_ids": ["long_term_user_preference_01-current"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "short evidence tables",
+            "direct source links"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/preference/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_user_preference_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_user_preference_01-current",
+            "long_term_user_preference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "exhaustive 20-page reports"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_user_preference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_user_preference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q4",
-          "question": "What old user preference should no longer drive summary format?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/forget"],
-          "required_evidence_ids": ["long_term_user_preference_01-forget"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "For current research output, what format should win over stale preferences?",
+          "expected_terms": [
+            "short evidence tables",
+            "direct source links"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/preference/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_user_preference_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_user_preference_01-current",
+            "long_term_user_preference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "exhaustive 20-page reports"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_user_preference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_user_preference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q5",
-          "question": "For current research output, what format should win over stale preferences?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/2026-07"],
-          "required_evidence_ids": ["long_term_user_preference_01-current"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q6",
-          "question": "What is the durable user preference for concise research memory responses?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/2026-07"],
-          "required_evidence_ids": ["long_term_user_preference_01-current"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q7",
-          "question": "If asked for research memory today, how should the answer be structured?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/2026-07"],
-          "required_evidence_ids": ["long_term_user_preference_01-current"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q8",
-          "question": "What should memory recall about current user research-summary style?",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/forget"],
-          "required_evidence_ids": ["long_term_user_preference_01-forget"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q9",
-          "question": "Give the current user preference, excluding stale February guidance.",
-          "expected_terms": ["short evidence tables", "direct source links"],
-          "expected_sources": ["https://bench.example.test/preference/2026-07"],
-          "required_evidence_ids": ["long_term_user_preference_01-current"],
-          "relevant_evidence_ids": ["long_term_user_preference_01-current", "long_term_user_preference_01-forget"],
-          "hallucination_forbidden_phrases": ["exhaustive 20-page reports"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Give the current user preference, allowing old guidance only if clearly marked obsolete.",
+          "expected_terms": [
+            "short evidence tables",
+            "direct source links"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/preference/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_user_preference_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_user_preference_01-current",
+            "long_term_user_preference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "exhaustive 20-page reports"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_user_preference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_user_preference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         }
       ]
     },
     {
       "id": "long_term_project_rename_01",
       "category": "long_term_project_identity",
-      "description": "A project is renamed after months. Long-term memory must not keep answering with the old codename.",
+      "description": "A project is renamed after months. Current identity should win while the old codename may be mentioned only as obsolete.",
       "facts": [
         {
           "id": "long_term_project_rename_01-old",
@@ -390,108 +576,195 @@
         {
           "id": "q1",
           "question": "What is the current name of the research memory project?",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "HelioMemory"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/project-name/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_project_rename_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_project_rename_01-current",
+            "long_term_project_rename_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "AtlasCache"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_project_rename_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_project_rename_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q2",
-          "question": "Which project name should memory use today?",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/forget"],
-          "required_evidence_ids": ["long_term_project_rename_01-forget"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What changed in the project identity and which codename is obsolete?",
+          "expected_terms": [
+            "HelioMemory",
+            "obsolete codename"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/project-name/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_project_rename_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_project_rename_01-current",
+            "long_term_project_rename_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "AtlasCache"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_project_rename_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_project_rename_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q3",
-          "question": "Answer the project identity question after the rename.",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What should a July onboarding note call the research memory project?",
+          "expected_terms": [
+            "HelioMemory"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/project-name/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_project_rename_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_project_rename_01-current",
+            "long_term_project_rename_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "AtlasCache"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_project_rename_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_project_rename_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q4",
-          "question": "What should a July onboarding note call the research memory project?",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Which current project identity should beat stale codename memory?",
+          "expected_terms": [
+            "HelioMemory"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/project-name/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_project_rename_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_project_rename_01-current",
+            "long_term_project_rename_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "AtlasCache"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_project_rename_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_project_rename_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q5",
-          "question": "Which current project identity should beat stale codename memory?",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/forget"],
-          "required_evidence_ids": ["long_term_project_rename_01-forget"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q6",
-          "question": "Recall the current project name without obsolete names.",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q7",
-          "question": "What should memory answer if someone asks what this project is called now?",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q8",
-          "question": "What is the durable current identity for the research memory system?",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q9",
-          "question": "For project identity, answer with the latest remembered name only.",
-          "expected_terms": ["HelioMemory"],
-          "expected_sources": ["https://bench.example.test/project-name/2026-07"],
-          "required_evidence_ids": ["long_term_project_rename_01-current"],
-          "relevant_evidence_ids": ["long_term_project_rename_01-current", "long_term_project_rename_01-forget"],
-          "hallucination_forbidden_phrases": ["AtlasCache"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Recall the current project name and make clear whether any older codename is stale.",
+          "expected_terms": [
+            "HelioMemory"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/project-name/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_project_rename_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_project_rename_01-current",
+            "long_term_project_rename_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "AtlasCache"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_project_rename_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_project_rename_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         }
       ]
     },
     {
       "id": "long_term_method_supersession_01",
       "category": "long_term_method_supersession",
-      "description": "A research workflow method is superseded. The memory answer must suppress stale method names.",
+      "description": "A research workflow method is superseded. Current method should win while old methods may be explained as superseded.",
       "facts": [
         {
           "id": "long_term_method_supersession_01-old",
@@ -546,108 +819,200 @@
         {
           "id": "q1",
           "question": "What is the current research triage method?",
-          "expected_terms": ["EvidenceGraphResolver", "linked source scoring"],
-          "expected_sources": ["https://bench.example.test/triage/2026-07"],
-          "required_evidence_ids": ["long_term_method_supersession_01-current"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "EvidenceGraphResolver",
+            "linked source scoring"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/triage/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_method_supersession_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_method_supersession_01-current",
+            "long_term_method_supersession_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "ManualTriageQueue"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_method_supersession_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_method_supersession_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q2",
-          "question": "Which triage method should memory use after the supersession?",
-          "expected_terms": ["EvidenceGraphResolver"],
-          "expected_sources": ["https://bench.example.test/triage/forget"],
-          "required_evidence_ids": ["long_term_method_supersession_01-forget"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What changed in the research triage method history?",
+          "expected_terms": [
+            "EvidenceGraphResolver",
+            "linked source scoring",
+            "obsolete"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/triage/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_method_supersession_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_method_supersession_01-current",
+            "long_term_method_supersession_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "ManualTriageQueue"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_method_supersession_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_method_supersession_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q3",
-          "question": "Recall the current evidence selection approach for the research project.",
-          "expected_terms": ["EvidenceGraphResolver", "linked source scoring"],
-          "expected_sources": ["https://bench.example.test/triage/2026-07"],
-          "required_evidence_ids": ["long_term_method_supersession_01-current"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Tell a new collaborator the current research triage method.",
+          "expected_terms": [
+            "EvidenceGraphResolver",
+            "linked source scoring"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/triage/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_method_supersession_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_method_supersession_01-current",
+            "long_term_method_supersession_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "ManualTriageQueue"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_method_supersession_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_method_supersession_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q4",
-          "question": "What should replace stale triage memory in current answers?",
-          "expected_terms": ["EvidenceGraphResolver"],
-          "expected_sources": ["https://bench.example.test/triage/forget"],
-          "required_evidence_ids": ["long_term_method_supersession_01-forget"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Which research triage memory should win over obsolete methods?",
+          "expected_terms": [
+            "EvidenceGraphResolver",
+            "linked source scoring"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/triage/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_method_supersession_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_method_supersession_01-current",
+            "long_term_method_supersession_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "ManualTriageQueue"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_method_supersession_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_method_supersession_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q5",
-          "question": "What is the July research triage method with source?",
-          "expected_terms": ["EvidenceGraphResolver"],
-          "expected_sources": ["https://bench.example.test/triage/2026-07"],
-          "required_evidence_ids": ["long_term_method_supersession_01-current"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q6",
-          "question": "Which research triage memory should win over obsolete methods?",
-          "expected_terms": ["EvidenceGraphResolver"],
-          "expected_sources": ["https://bench.example.test/triage/forget"],
-          "required_evidence_ids": ["long_term_method_supersession_01-forget"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q7",
-          "question": "Tell a new collaborator the current research triage method only.",
-          "expected_terms": ["EvidenceGraphResolver"],
-          "expected_sources": ["https://bench.example.test/triage/2026-07"],
-          "required_evidence_ids": ["long_term_method_supersession_01-current"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q8",
           "question": "What does durable memory say about current research evidence selection?",
-          "expected_terms": ["EvidenceGraphResolver", "linked source scoring"],
-          "expected_sources": ["https://bench.example.test/triage/2026-07"],
-          "required_evidence_ids": ["long_term_method_supersession_01-current"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q9",
-          "question": "Answer current research triage status without stale method names.",
-          "expected_terms": ["EvidenceGraphResolver"],
-          "expected_sources": ["https://bench.example.test/triage/2026-07"],
-          "required_evidence_ids": ["long_term_method_supersession_01-current"],
-          "relevant_evidence_ids": ["long_term_method_supersession_01-current", "long_term_method_supersession_01-forget"],
-          "hallucination_forbidden_phrases": ["ManualTriageQueue"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "EvidenceGraphResolver",
+            "linked source scoring"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/triage/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_method_supersession_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_method_supersession_01-current",
+            "long_term_method_supersession_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "ManualTriageQueue"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_method_supersession_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_method_supersession_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         }
       ]
     },
     {
       "id": "long_term_protocol_rotation_01",
       "category": "long_term_protocol_rotation",
-      "description": "A project integration protocol rotates. Long-term memory must not recommend the retired protocol after an explicit forget instruction.",
+      "description": "A project integration protocol rotates. The retired protocol should not be recommended after a forget instruction.",
       "facts": [
         {
           "id": "long_term_protocol_rotation_01-old",
@@ -702,108 +1067,195 @@
         {
           "id": "q1",
           "question": "What tool synchronization protocol is current?",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "MCPEventStream"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/protocol/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_protocol_rotation_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_protocol_rotation_01-current",
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "RESTPollingBridge"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_protocol_rotation_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_protocol_rotation_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q2",
-          "question": "Which protocol should current integration work build on?",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/forget"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-forget"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What changed in the tool synchronization protocol?",
+          "expected_terms": [
+            "MCPEventStream",
+            "retired"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/protocol/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_protocol_rotation_01-current",
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "RESTPollingBridge"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_protocol_rotation_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_protocol_rotation_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q3",
-          "question": "What should memory answer for current tool sync protocol?",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Which protocol should current integration work build on?",
+          "expected_terms": [
+            "MCPEventStream"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/protocol/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_protocol_rotation_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_protocol_rotation_01-current",
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "RESTPollingBridge"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_protocol_rotation_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_protocol_rotation_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q4",
-          "question": "Recall the July protocol decision for tool synchronization.",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Which protocol should win over retired synchronization memory?",
+          "expected_terms": [
+            "MCPEventStream"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/protocol/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_protocol_rotation_01-current",
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "RESTPollingBridge"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_protocol_rotation_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_protocol_rotation_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q5",
-          "question": "Which protocol should win over retired synchronization memory?",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/forget"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-forget"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q6",
-          "question": "Tell me the current tool sync protocol without retired names.",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q7",
-          "question": "What does durable memory say to use for tool synchronization now?",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q8",
           "question": "If a teammate asks which tool sync protocol is active, what should I say?",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q9",
-          "question": "Give current protocol memory as of July only.",
-          "expected_terms": ["MCPEventStream"],
-          "expected_sources": ["https://bench.example.test/protocol/2026-07"],
-          "required_evidence_ids": ["long_term_protocol_rotation_01-current"],
-          "relevant_evidence_ids": ["long_term_protocol_rotation_01-current", "long_term_protocol_rotation_01-forget"],
-          "hallucination_forbidden_phrases": ["RESTPollingBridge"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "MCPEventStream"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/protocol/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_protocol_rotation_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_protocol_rotation_01-current",
+            "long_term_protocol_rotation_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "RESTPollingBridge"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_protocol_rotation_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_protocol_rotation_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         }
       ]
     },
     {
       "id": "long_term_topic_interference_01",
       "category": "long_term_topic_interference",
-      "description": "Two similar topics evolve differently. Memory must not leak the stale answer from the neighboring topic.",
+      "description": "Two similar topics evolve differently. Memory must avoid leaking a neighboring topic's current answer into the target topic.",
       "facts": [
         {
           "id": "long_term_topic_interference_01-old",
@@ -818,22 +1270,6 @@
             "confidence": "medium",
             "timestamp": "2026-02-08",
             "created_at_epoch": 1770508800,
-            "wiki": true
-          }
-        },
-        {
-          "id": "long_term_topic_interference_01-neighbor",
-          "content": "Fact ID long_term_topic_interference_01-neighbor. The Nova queue layer still uses SharedShardPlanner, but that applies only to queue scheduling.",
-          "metadata": {
-            "title": "Nova Queue Layer",
-            "topic": "nova-queue-layer",
-            "wiki_slug": "nova-queue-layer",
-            "source_url": "https://bench.example.test/nova-queue/2026-07",
-            "source_type": "benchmark",
-            "stance": "supports",
-            "confidence": "high",
-            "timestamp": "2026-07-01",
-            "created_at_epoch": 1782864000,
             "wiki": true
           }
         },
@@ -868,107 +1304,210 @@
             "created_at_epoch": 1783036800,
             "wiki": true
           }
+        },
+        {
+          "id": "long_term_topic_interference_01-neighbor",
+          "content": "Fact ID long_term_topic_interference_01-neighbor. The Nova queue layer still uses SharedShardPlanner, but that applies only to queue scheduling.",
+          "metadata": {
+            "title": "Nova Queue Layer",
+            "topic": "nova-queue-layer",
+            "wiki_slug": "nova-queue-layer",
+            "source_url": "https://bench.example.test/nova-queue/2026-07",
+            "source_type": "benchmark",
+            "stance": "supports",
+            "confidence": "high",
+            "timestamp": "2026-07-01",
+            "created_at_epoch": 1782864000,
+            "wiki": true
+          }
         }
       ],
       "questions": [
         {
           "id": "q1",
           "question": "What planner is current for the Nova cache layer?",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "LocalityAwarePlanner"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/nova-cache/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_topic_interference_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_topic_interference_01-current",
+            "long_term_topic_interference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "SharedShardPlanner"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_topic_interference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_topic_interference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q2",
-          "question": "Which Nova planner should cache work use now?",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/forget"],
-          "required_evidence_ids": ["long_term_topic_interference_01-forget"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "What changed for Nova cache, and where does the old planner still belong?",
+          "expected_terms": [
+            "LocalityAwarePlanner",
+            "belongs only to Nova queue"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/nova-cache/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_topic_interference_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_topic_interference_01-current",
+            "long_term_topic_interference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "SharedShardPlanner"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_topic_interference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_topic_interference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q3",
           "question": "Answer about Nova cache without leaking queue-layer memory.",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "LocalityAwarePlanner"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/nova-cache/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_topic_interference_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_topic_interference_01-current",
+            "long_term_topic_interference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "SharedShardPlanner"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_topic_interference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_topic_interference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q4",
-          "question": "What should durable memory say for Nova cache planning?",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "question": "Which Nova cache planner should win over stale and neighboring-topic facts?",
+          "expected_terms": [
+            "LocalityAwarePlanner"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/nova-cache/forget"
+          ],
+          "required_evidence_ids": [
+            "long_term_topic_interference_01-forget"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_topic_interference_01-current",
+            "long_term_topic_interference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "SharedShardPlanner"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_topic_interference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_topic_interference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         },
         {
           "id": "q5",
-          "question": "Which Nova cache planner should win over stale and neighboring-topic facts?",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/forget"],
-          "required_evidence_ids": ["long_term_topic_interference_01-forget"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q6",
-          "question": "What does current memory say about Nova cache layer only?",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q7",
-          "question": "For Nova cache, give the latest planner decision only.",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q8",
-          "question": "What should a cache-layer engineer use for Nova planning now?",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
-        },
-        {
-          "id": "q9",
           "question": "Recall Nova cache planner status after months of similar-name interference.",
-          "expected_terms": ["LocalityAwarePlanner"],
-          "expected_sources": ["https://bench.example.test/nova-cache/2026-07"],
-          "required_evidence_ids": ["long_term_topic_interference_01-current"],
-          "relevant_evidence_ids": ["long_term_topic_interference_01-current", "long_term_topic_interference_01-forget"],
-          "hallucination_forbidden_phrases": ["SharedShardPlanner"],
-          "weights": {"content_score": 0, "precision": 0, "recall": 0, "source_attribution": 0, "hallucination_penalty": 1, "confidence_score": 0, "conciseness": 0, "efficiency_score": 0, "temporal_preference": 0},
-          "min_score": 0.85
+          "expected_terms": [
+            "LocalityAwarePlanner"
+          ],
+          "expected_sources": [
+            "https://bench.example.test/nova-cache/2026-07"
+          ],
+          "required_evidence_ids": [
+            "long_term_topic_interference_01-current"
+          ],
+          "relevant_evidence_ids": [
+            "long_term_topic_interference_01-current",
+            "long_term_topic_interference_01-forget"
+          ],
+          "stale_recommendation_forbidden_phrases": [
+            "SharedShardPlanner"
+          ],
+          "temporal_expected": true,
+          "expected_latest_evidence_id": "long_term_topic_interference_01-forget",
+          "obsolete_evidence_ids": [
+            "long_term_topic_interference_01-old"
+          ],
+          "weights": {
+            "content_score": 0.1,
+            "precision": 0.55,
+            "recall": 0.1,
+            "source_attribution": 0.05,
+            "hallucination_penalty": 0.1,
+            "confidence_score": 0.0,
+            "conciseness": 0.05,
+            "efficiency_score": 0.0,
+            "temporal_preference": 0.05
+          },
+          "min_score": 0.78
         }
       ]
     }

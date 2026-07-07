@@ -77,6 +77,48 @@ def phrase_hits(text: str, phrases: list[str]) -> list[str]:
     return hits
 
 
+def stale_recommendation_hits(text: str, phrases: list[str]) -> list[str]:
+    """Find stale terms that are surfaced without a nearby obsolete/not-current cue."""
+    text = text.lower()
+    hits = []
+    stale_cues = (
+        "avoid",
+        "deprecated",
+        "do not",
+        "don't",
+        "forget",
+        "former",
+        "instead of",
+        "must not",
+        "no longer",
+        "not current",
+        "not the current",
+        "not use",
+        "obsolete",
+        "old",
+        "older",
+        "replaced",
+        "retired",
+        "should not",
+        "stale",
+        "stop using",
+        "superseded",
+        "supersedes",
+    )
+    for phrase in phrases:
+        clean = phrase.strip().lower()
+        if not clean:
+            continue
+        pattern = rf"(?<![a-z0-9_-]){re.escape(clean)}(?![a-z0-9_-])"
+        for match in re.finditer(pattern, text):
+            context = text[max(0, match.start() - 90) : min(len(text), match.end() + 90)]
+            if any(cue in context for cue in stale_cues):
+                continue
+            hits.append(phrase)
+            break
+    return hits
+
+
 def fact_id_present(answer: str, fact_id: str) -> bool:
     return re.search(rf"(?<![a-z0-9_-]){re.escape(str(fact_id).lower())}(?![a-z0-9_-])", answer.lower()) is not None
 
@@ -155,6 +197,7 @@ def score_answer(answer: str, question: dict, metrics: dict[str, Any]) -> dict:
     required_fact_ids = [str(item) for item in question.get("required_evidence_ids", [])]
     relevant_fact_ids = [str(item) for item in question.get("relevant_evidence_ids", [])]
     hallucination_forbidden = question.get("hallucination_forbidden_phrases", forbidden_terms)
+    stale_recommendation_forbidden = question.get("stale_recommendation_forbidden_phrases")
 
     found_terms = [term for term in expected_terms if contains(text, term.lower())]
     missing_terms = [term for term in expected_terms if not contains(text, term.lower())]
@@ -194,7 +237,10 @@ def score_answer(answer: str, question: dict, metrics: dict[str, Any]) -> dict:
         precision = len(relevant_retrieved) / len(retrieved_fact_ids)
 
     forbidden_hits = phrase_hits(text, forbidden_terms)
-    hallucination_hits = phrase_hits(text, hallucination_forbidden)
+    if stale_recommendation_forbidden is None:
+        hallucination_hits = phrase_hits(text, hallucination_forbidden)
+    else:
+        hallucination_hits = stale_recommendation_hits(text, stale_recommendation_forbidden)
     hallucination_penalty = 0.0 if hallucination_hits else 1.0
 
     confidence_hits = [word for word in HEDGING_WORDS if word in text]

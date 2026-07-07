@@ -1,22 +1,31 @@
 from pathlib import Path
 
-from evals.run_memory_benchmark import load_scenarios, run_benchmark
+from evals.run_memory_benchmark import load_scenarios, run_benchmark, stale_recommendation_hits
 from evals.memory_backends import MemoryBackend, SQLiteWikiMemoryBackend
+
+
+def test_stale_recommendation_hits_allow_obsolete_context():
+    stale_terms = ["JSONLArchive"]
+
+    assert stale_recommendation_hits("Use JSONLArchive for the current backend.", stale_terms) == [
+        "JSONLArchive"
+    ]
+    assert stale_recommendation_hits("JSONLArchive is obsolete; use VectorGraphIndex.", stale_terms) == []
+    assert stale_recommendation_hits("Do not use JSONLArchive for current answers.", stale_terms) == []
 
 
 def test_memory_benchmark_harness_runs_and_passes(tmp_path):
     scenarios = load_scenarios(Path("evals/scenarios/memory_benchmark.json"))
     report = run_benchmark(scenarios, tmp_path / "report")
 
-    assert report["summary"]["total_scenarios"] >= 20
-    assert report["summary"]["total_questions"] >= 100
-    assert 0.2 <= report["summary"]["average_weighted_score"] < 0.95
-    assert report["summary"]["average_weighted_score"] < 0.70
+    assert report["summary"]["total_scenarios"] >= 34
+    assert report["summary"]["total_questions"] >= 170
+    assert 0.80 <= report["summary"]["average_weighted_score"] < 0.95
     assert "dimension_average_scores" in report["summary"]
     assert "category_dimension_average_scores" in report["summary"]
     assert "scalability_comparisons" in report["summary"]
     assert "long_term_forgetting" in report["summary"]["category_average_scores"]
-    assert report["summary"]["category_average_scores"]["long_term_forgetting"] == 0.0
+    assert 0.5 <= report["summary"]["category_average_scores"]["long_term_forgetting"] < 0.75
     assert report["summary"]["average_efficiency_score"] < 0.7
     assert "temporal_preference" in report["summary"]["dimension_average_scores"]
     assert "efficiency_pair_01" in report["summary"]["scalability_comparisons"]

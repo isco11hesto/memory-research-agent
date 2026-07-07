@@ -146,7 +146,7 @@ The `ready_for_feature_testing` flag is true only when every benchmark question
 passes and the average score is at least `0.85`. The benchmark is intentionally
 not expected to score perfectly: it should expose weaknesses so new memory
 features have a meaningful target. The current benchmark has 34 scenarios and
-196 questions, including a supplemental long-term stress suite loaded from
+172 questions, including a supplemental long-term stress suite loaded from
 `evals/scenarios/memory_benchmark_long_term_stress.json`.
 
 Current benchmark categories:
@@ -172,8 +172,8 @@ long-term topic interference
 Current baseline:
 
 ```text
-average_score: 0.6244
-passed_questions: 136/196
+average_score: 0.8418
+passed_questions: 136/172
 passed_scenarios: 22/34
 ready_for_feature_testing: false
 ```
