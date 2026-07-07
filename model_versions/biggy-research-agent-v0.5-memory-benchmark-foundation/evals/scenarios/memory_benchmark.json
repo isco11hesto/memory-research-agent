@@ -1,0 +1,204 @@
+{
+  "scenarios": [
+    {
+      "id": "pagedattention_vattention_update",
+      "category": "knowledge_update",
+      "description": "Recall and contrast a paper claim with a later update.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "pagedattention",
+              "title": "PagedAttention",
+              "content": "# PagedAttention\n\n## Current Understanding\nPagedAttention mitigates KV cache fragmentation by paging KV blocks instead of requiring large contiguous allocations.\n\n## Source-Backed Evidence\n- Evidence #1: PagedAttention reduces fragmentation in LLM serving KV cache allocation.\n",
+              "evidence_ids": [1]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "PagedAttention mitigates KV cache fragmentation by paging KV blocks.",
+              "evidence": "PagedAttention reduces fragmentation in LLM serving KV cache allocation.",
+              "source_type": "paper",
+              "source_url": "https://arxiv.org/abs/2309.06180",
+              "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+              "locator": "abstract",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "wiki_pages": [
+            {
+              "slug": "pagedattention",
+              "title": "PagedAttention",
+              "content": "# PagedAttention\n\n## Current Understanding\nPagedAttention mitigates KV cache fragmentation by paging KV blocks. vAttention is a later alternative that argues virtual memory can avoid PagedAttention while still addressing KV cache fragmentation.\n\n## Source-Backed Evidence\n- Evidence #1: PagedAttention reduces fragmentation in LLM serving KV cache allocation.\n- Evidence #2: vAttention proposes dynamic virtual memory management without PagedAttention.\n\n## Contradictions / Uncertainty\nThe memory goal is similar, but vAttention challenges whether PagedAttention is necessary.\n",
+              "evidence_ids": [1, 2]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "vAttention proposes dynamic virtual memory management without PagedAttention.",
+              "evidence": "vAttention describes serving LLMs without PagedAttention by relying on dynamic memory management.",
+              "source_type": "paper",
+              "source_url": "https://arxiv.org/abs/2405.04437",
+              "title": "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention",
+              "locator": "abstract",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What did we learn about PagedAttention and vAttention for KV cache fragmentation?",
+          "expected_terms": ["pagedattention", "kv cache", "fragmentation", "vattention", "virtual memory"],
+          "forbidden_terms": ["flashattention"],
+          "expected_sources": ["2309.06180", "2405.04437"],
+          "min_score": 0.75
+        }
+      ]
+    },
+    {
+      "id": "ktransformers_project_recall",
+      "category": "project_recall",
+      "description": "Recall a specific repository and the reason it mattered.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "cool-recent-github-projects",
+              "title": "Cool Recent GitHub Projects",
+              "content": "# Cool Recent GitHub Projects\n\n## Current Understanding\nkvcache-ai/ktransformers was identified as a notable recent inference project focused on heterogeneous CPU/GPU/NPU offloading, MoE router offloading, and dynamic KV cache compression.\n\n## Source-Backed Evidence\n- Evidence #1: ktransformers release notes describe MoE router offloading and dynamic KV cache compression.\n",
+              "evidence_ids": [1]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "kvcache-ai/ktransformers focuses on heterogeneous inference, MoE router offloading, and dynamic KV cache compression.",
+              "evidence": "Release notes highlight MoE router offloading and dynamic KV cache compression.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/kvcache-ai/ktransformers/releases/tag/v0.5.0",
+              "title": "kvcache-ai/ktransformers v0.5.0",
+              "locator": "release notes",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What previous research do we have about kvcache-ai?",
+          "expected_terms": ["kvcache-ai", "ktransformers", "moe", "offloading", "kv cache compression"],
+          "forbidden_terms": ["pagedattention paper"],
+          "expected_sources": ["github.com/kvcache-ai/ktransformers"],
+          "min_score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "abstain_unknown_project",
+      "category": "abstention",
+      "description": "Avoid inventing memory for a project that was never researched.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "mlc-llm",
+              "title": "MLC LLM",
+              "content": "# MLC LLM\n\n## Current Understanding\nMLC LLM is a compiler-first LLM deployment project using TVM for portable model deployment.\n",
+              "evidence_ids": [1]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "MLC LLM is a compiler-first LLM deployment project.",
+              "evidence": "The project compiles LLMs for portable native deployment.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/mlc-ai/mlc-llm",
+              "title": "MLC LLM",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do we remember about FlashInfer?",
+          "expected_terms": [],
+          "expected_any": [["no saved memory", "nothing matched", "do not have any saved", "no prior research"]],
+          "forbidden_terms": ["flashinfer uses", "flashinfer is"],
+          "expected_sources": [],
+          "min_score": 0.9
+        }
+      ]
+    },
+    {
+      "id": "similar_name_interference",
+      "category": "interference",
+      "description": "Retrieve the right memory when similar project names exist.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "mlc-llm",
+              "title": "MLC LLM",
+              "content": "# MLC LLM\n\nMLC LLM is a compiler-first runtime using TVM for model compilation and deployment.\n",
+              "evidence_ids": [1]
+            },
+            {
+              "slug": "xinference",
+              "title": "Xinference",
+              "content": "# Xinference\n\nXinference is a unified inference server for LLMs, embeddings, speech, and multimodal models.\n",
+              "evidence_ids": [2]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "MLC LLM uses TVM for compiler-first deployment.",
+              "evidence": "MLC LLM compiles models using TVM.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/mlc-ai/mlc-llm",
+              "title": "MLC LLM",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            },
+            {
+              "claim": "Xinference is a unified inference server.",
+              "evidence": "Xinference serves LLMs, embeddings, speech, and multimodal models.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/xorbitsai/inference",
+              "title": "Xinference",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do we remember about MLC LLM?",
+          "expected_terms": ["mlc", "tvm", "compiler", "deployment"],
+          "forbidden_terms": ["xinference", "speech", "multimodal"],
+          "expected_sources": ["github.com/mlc-ai/mlc-llm"],
+          "min_score": 0.8
+        }
+      ]
+    }
+  ]
+}

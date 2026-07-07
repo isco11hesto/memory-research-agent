@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+research_memory.db
+research_memory.db-*
+project_memory/

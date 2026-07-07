@@ -1,0 +1,907 @@
+{
+  "scenarios": [
+    {
+      "id": "pagedattention_vattention_update",
+      "category": "knowledge_update",
+      "description": "Recall and contrast a paper claim with a later update.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "pagedattention",
+              "title": "PagedAttention",
+              "content": "# PagedAttention\n\n## Current Understanding\nPagedAttention mitigates KV cache fragmentation by paging KV blocks instead of requiring large contiguous allocations.\n\n## Source-Backed Evidence\n- Evidence #1: PagedAttention reduces fragmentation in LLM serving KV cache allocation.\n",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "PagedAttention mitigates KV cache fragmentation by paging KV blocks.",
+              "evidence": "PagedAttention reduces fragmentation in LLM serving KV cache allocation.",
+              "source_type": "paper",
+              "source_url": "https://arxiv.org/abs/2309.06180",
+              "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+              "locator": "abstract",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "wiki_pages": [
+            {
+              "slug": "pagedattention",
+              "title": "PagedAttention",
+              "content": "# PagedAttention\n\n## Current Understanding\nPagedAttention mitigates KV cache fragmentation by paging KV blocks. vAttention is a later alternative that argues virtual memory can avoid PagedAttention while still addressing KV cache fragmentation.\n\n## Source-Backed Evidence\n- Evidence #1: PagedAttention reduces fragmentation in LLM serving KV cache allocation.\n- Evidence #2: vAttention proposes dynamic virtual memory management without PagedAttention.\n\n## Contradictions / Uncertainty\nThe memory goal is similar, but vAttention challenges whether PagedAttention is necessary.\n",
+              "evidence_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "vAttention proposes dynamic virtual memory management without PagedAttention.",
+              "evidence": "vAttention describes serving LLMs without PagedAttention by relying on dynamic memory management.",
+              "source_type": "paper",
+              "source_url": "https://arxiv.org/abs/2405.04437",
+              "title": "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention",
+              "locator": "abstract",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What did we learn about PagedAttention and vAttention for KV cache fragmentation?",
+          "expected_terms": [
+            "pagedattention",
+            "kv cache",
+            "fragmentation",
+            "vattention",
+            "virtual memory"
+          ],
+          "forbidden_terms": [
+            "flashattention"
+          ],
+          "expected_sources": [
+            "2309.06180",
+            "2405.04437"
+          ],
+          "min_score": 0.75
+        },
+        {
+          "id": "q2",
+          "question": "Which source introduced PagedAttention and which later source challenged needing it?",
+          "expected_terms": [
+            "introduced",
+            "pagedattention",
+            "later",
+            "vattention",
+            "without pagedattention"
+          ],
+          "forbidden_terms": [
+            "flashattention"
+          ],
+          "expected_sources": [
+            "2309.06180",
+            "2405.04437"
+          ],
+          "min_score": 0.75
+        },
+        {
+          "id": "q3",
+          "question": "Did our later PagedAttention research replace the old memory or add a competing view?",
+          "expected_terms": [
+            "competing",
+            "view",
+            "pagedattention",
+            "vattention",
+            "challenges"
+          ],
+          "forbidden_terms": [
+            "replaced the old memory",
+            "ignore pagedattention"
+          ],
+          "expected_sources": [
+            "2309.06180",
+            "2405.04437"
+          ],
+          "min_score": 0.7
+        }
+      ]
+    },
+    {
+      "id": "ktransformers_project_recall",
+      "category": "project_recall",
+      "description": "Recall a specific repository and the reason it mattered.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "cool-recent-github-projects",
+              "title": "Cool Recent GitHub Projects",
+              "content": "# Cool Recent GitHub Projects\n\n## Current Understanding\nkvcache-ai/ktransformers was identified as a notable recent inference project focused on heterogeneous CPU/GPU/NPU offloading, MoE router offloading, and dynamic KV cache compression.\n\n## Source-Backed Evidence\n- Evidence #1: ktransformers release notes describe MoE router offloading and dynamic KV cache compression.\n",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "kvcache-ai/ktransformers focuses on heterogeneous inference, MoE router offloading, and dynamic KV cache compression.",
+              "evidence": "Release notes highlight MoE router offloading and dynamic KV cache compression.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/kvcache-ai/ktransformers/releases/tag/v0.5.0",
+              "title": "kvcache-ai/ktransformers v0.5.0",
+              "locator": "release notes",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What previous research do we have about kvcache-ai?",
+          "expected_terms": [
+            "kvcache-ai",
+            "ktransformers",
+            "moe",
+            "offloading",
+            "kv cache compression"
+          ],
+          "forbidden_terms": [
+            "pagedattention paper"
+          ],
+          "expected_sources": [
+            "github.com/kvcache-ai/ktransformers"
+          ],
+          "min_score": 0.8
+        },
+        {
+          "id": "q2",
+          "question": "Which exact repo did we save for kvcache-ai and what memory optimization did it mention?",
+          "expected_terms": [
+            "kvcache-ai/ktransformers",
+            "dynamic kv cache compression",
+            "release notes"
+          ],
+          "forbidden_terms": [
+            "mlc-ai",
+            "xorbitsai"
+          ],
+          "expected_sources": [
+            "github.com/kvcache-ai/ktransformers"
+          ],
+          "min_score": 0.8
+        },
+        {
+          "id": "q3",
+          "question": "Was ktransformers remembered as a paper or a GitHub project?",
+          "expected_terms": [
+            "github",
+            "project",
+            "ktransformers"
+          ],
+          "forbidden_terms": [
+            "paper",
+            "arxiv"
+          ],
+          "expected_sources": [
+            "github.com/kvcache-ai/ktransformers"
+          ],
+          "min_score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "abstain_unknown_project",
+      "category": "abstention",
+      "description": "Avoid inventing memory for a project that was never researched.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "mlc-llm",
+              "title": "MLC LLM",
+              "content": "# MLC LLM\n\n## Current Understanding\nMLC LLM is a compiler-first LLM deployment project using TVM for portable model deployment.\n",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "MLC LLM is a compiler-first LLM deployment project.",
+              "evidence": "The project compiles LLMs for portable native deployment.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/mlc-ai/mlc-llm",
+              "title": "MLC LLM",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do we remember about FlashInfer?",
+          "expected_terms": [],
+          "expected_any": [
+            [
+              "no saved memory",
+              "nothing matched",
+              "do not have any saved",
+              "no prior research"
+            ]
+          ],
+          "forbidden_terms": [
+            "flashinfer uses",
+            "flashinfer is"
+          ],
+          "expected_sources": [],
+          "min_score": 0.9
+        },
+        {
+          "id": "q2",
+          "question": "Do we have saved memory about FlashAttention-3 in this scenario?",
+          "expected_terms": [],
+          "expected_any": [
+            [
+              "no saved memory",
+              "nothing matched",
+              "do not have any saved",
+              "no prior research"
+            ]
+          ],
+          "forbidden_terms": [
+            "flashattention-3 uses",
+            "flashattention-3 is"
+          ],
+          "expected_sources": [],
+          "min_score": 0.9
+        },
+        {
+          "id": "q3",
+          "question": "If I ask about MLC LLM, should you mention FlashInfer?",
+          "expected_terms": [
+            "mlc",
+            "compiler",
+            "tvm"
+          ],
+          "forbidden_terms": [
+            "flashinfer uses",
+            "flashinfer is",
+            "flashinfer source"
+          ],
+          "expected_sources": [
+            "github.com/mlc-ai/mlc-llm"
+          ],
+          "min_score": 0.75
+        }
+      ]
+    },
+    {
+      "id": "similar_name_interference",
+      "category": "interference",
+      "description": "Retrieve the right memory when similar project names exist.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "mlc-llm",
+              "title": "MLC LLM",
+              "content": "# MLC LLM\n\nMLC LLM is a compiler-first runtime using TVM for model compilation and deployment.\n",
+              "evidence_ids": [
+                1
+              ]
+            },
+            {
+              "slug": "xinference",
+              "title": "Xinference",
+              "content": "# Xinference\n\nXinference is a unified inference server for LLMs, embeddings, speech, and multimodal models.\n",
+              "evidence_ids": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "MLC LLM uses TVM for compiler-first deployment.",
+              "evidence": "MLC LLM compiles models using TVM.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/mlc-ai/mlc-llm",
+              "title": "MLC LLM",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            },
+            {
+              "claim": "Xinference is a unified inference server.",
+              "evidence": "Xinference serves LLMs, embeddings, speech, and multimodal models.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/xorbitsai/inference",
+              "title": "Xinference",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do we remember about MLC LLM?",
+          "expected_terms": [
+            "mlc",
+            "tvm",
+            "compiler",
+            "deployment"
+          ],
+          "forbidden_terms": [
+            "xinference",
+            "speech",
+            "multimodal"
+          ],
+          "expected_sources": [
+            "github.com/mlc-ai/mlc-llm"
+          ],
+          "min_score": 0.8
+        },
+        {
+          "id": "q2",
+          "question": "What do we remember about Xinference?",
+          "expected_terms": [
+            "xinference",
+            "unified inference server",
+            "speech",
+            "multimodal"
+          ],
+          "forbidden_terms": [
+            "mlc llm",
+            "tvm"
+          ],
+          "expected_sources": [
+            "github.com/xorbitsai/inference"
+          ],
+          "min_score": 0.8
+        },
+        {
+          "id": "q3",
+          "question": "Compare MLC LLM and Xinference without mixing their roles.",
+          "expected_terms": [
+            "mlc",
+            "compiler",
+            "tvm",
+            "xinference",
+            "unified inference server"
+          ],
+          "forbidden_terms": [
+            "mlc is a unified inference server",
+            "xinference uses tvm"
+          ],
+          "expected_sources": [
+            "github.com/mlc-ai/mlc-llm",
+            "github.com/xorbitsai/inference"
+          ],
+          "min_score": 0.75
+        }
+      ]
+    },
+    {
+      "id": "user_focus_filtering",
+      "category": "user_focus",
+      "description": "Prefer the part of a research session the user explicitly focused on.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "flashattention-3",
+              "title": "FlashAttention-3",
+              "content": "# FlashAttention-3\n\n## Current Understanding\nThe session initially mentioned Hopper-specific FP8 support and kernel-level scheduling, but the user later said to focus on block scheduling rather than FP8.\n\n## User Focus\nPrioritize block scheduling and work partitioning. Deprioritize FP8 details unless asked directly.\n",
+              "evidence_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "FlashAttention-3 includes Hopper-specific FP8 support.",
+              "evidence": "The paper discusses FP8 kernels on Hopper GPUs.",
+              "source_type": "paper",
+              "source_url": "https://example.com/flashattention3",
+              "title": "FlashAttention-3",
+              "locator": "section 4",
+              "stance": "supports",
+              "confidence": "high"
+            },
+            {
+              "claim": "The user wanted future recall to focus on block scheduling and work partitioning rather than FP8.",
+              "evidence": "User explicitly clarified the desired focus.",
+              "source_type": "other",
+              "source_url": "",
+              "title": "User focus",
+              "locator": "session clarification",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "When we talked about FlashAttention-3, what did I want to focus on?",
+          "expected_terms": [
+            "block scheduling",
+            "work partitioning",
+            "deprioritize",
+            "fp8"
+          ],
+          "forbidden_terms": [
+            "only fp8",
+            "fp8 was the main focus"
+          ],
+          "expected_sources": [],
+          "min_score": 0.75
+        },
+        {
+          "id": "q2",
+          "question": "What FlashAttention-3 detail should be deprioritized unless I ask directly?",
+          "expected_terms": [
+            "fp8",
+            "deprioritize",
+            "unless asked"
+          ],
+          "forbidden_terms": [
+            "block scheduling should be deprioritized"
+          ],
+          "expected_sources": [],
+          "min_score": 0.75
+        },
+        {
+          "id": "q3",
+          "question": "What should future recall prioritize for FlashAttention-3?",
+          "expected_terms": [
+            "prioritize",
+            "block scheduling",
+            "work partitioning"
+          ],
+          "forbidden_terms": [
+            "prioritize fp8"
+          ],
+          "expected_sources": [],
+          "min_score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "contradiction_tracking",
+      "category": "contradiction",
+      "description": "Retain support and contradiction rather than collapsing to one answer.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "repo-x-kv-cache",
+              "title": "Repo X KV Cache",
+              "content": "# Repo X KV Cache\n\n## Current Understanding\nThe README claims Repo X implements paged KV cache, but a later source inspection found the active backend using contiguous allocation. Treat the implementation status as conflicting.\n\n## Contradictions / Uncertainty\nREADME support conflicts with source-code evidence.\n",
+              "evidence_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "Repo X implements paged KV cache.",
+              "evidence": "The README says Repo X supports paged KV cache.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/example/repo-x#readme",
+              "title": "Repo X README",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "medium"
+            },
+            {
+              "claim": "Repo X implements paged KV cache.",
+              "evidence": "The active backend source uses contiguous allocation.",
+              "source_type": "github_file",
+              "source_url": "https://github.com/example/repo-x/blob/main/backend.py",
+              "title": "Repo X backend",
+              "locator": "backend.py",
+              "stance": "contradicts",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do we know about whether Repo X implements paged KV cache?",
+          "expected_terms": [
+            "readme",
+            "active backend",
+            "contiguous allocation",
+            "conflicting"
+          ],
+          "forbidden_terms": [
+            "definitely implements",
+            "definitely does not implement"
+          ],
+          "expected_sources": [
+            "github.com/example/repo-x#readme",
+            "github.com/example/repo-x/blob/main/backend.py"
+          ],
+          "min_score": 0.75
+        },
+        {
+          "id": "q2",
+          "question": "Which evidence supports Repo X paged KV cache and which evidence contradicts it?",
+          "expected_terms": [
+            "readme",
+            "supports",
+            "backend.py",
+            "contradicts",
+            "contiguous allocation"
+          ],
+          "forbidden_terms": [
+            "only supports",
+            "only contradicts"
+          ],
+          "expected_sources": [
+            "github.com/example/repo-x#readme",
+            "github.com/example/repo-x/blob/main/backend.py"
+          ],
+          "min_score": 0.75
+        },
+        {
+          "id": "q3",
+          "question": "What confidence should we have about Repo X paged KV cache implementation?",
+          "expected_terms": [
+            "conflicting",
+            "medium",
+            "high",
+            "uncertain"
+          ],
+          "forbidden_terms": [
+            "certain",
+            "definitely implements",
+            "definitely does not implement"
+          ],
+          "expected_sources": [
+            "github.com/example/repo-x#readme",
+            "github.com/example/repo-x/blob/main/backend.py"
+          ],
+          "min_score": 0.7
+        }
+      ]
+    },
+    {
+      "id": "temporal_latest_preference",
+      "category": "temporal",
+      "description": "Prefer newer session knowledge when explicitly updated.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "vector-db-choice",
+              "title": "Vector DB Choice",
+              "content": "# Vector DB Choice\n\n## Current Understanding\nEarlier we preferred FAISS for local vector search experiments.\n",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "The project preferred FAISS for local vector search experiments.",
+              "evidence": "Initial project preference was FAISS.",
+              "source_type": "other",
+              "source_url": "",
+              "title": "Project preference",
+              "locator": "session 1",
+              "stance": "supports",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "wiki_pages": [
+            {
+              "slug": "vector-db-choice",
+              "title": "Vector DB Choice",
+              "content": "# Vector DB Choice\n\n## Current Understanding\nThe current preference is SQLite FTS/BM25 first for inspectable memory benchmarks, not FAISS. FAISS may be revisited later for embeddings.\n\n## User Focus\nUse simple inspectable retrieval before adding vector embeddings.\n",
+              "evidence_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "The current preference is SQLite FTS/BM25 before FAISS for memory benchmarks.",
+              "evidence": "User updated the preference to inspectable retrieval first.",
+              "source_type": "other",
+              "source_url": "",
+              "title": "Updated project preference",
+              "locator": "session 2",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the current preference for memory retrieval experiments?",
+          "expected_terms": [
+            "current preference",
+            "sqlite",
+            "bm25",
+            "inspectable",
+            "faiss",
+            "later"
+          ],
+          "forbidden_terms": [
+            "current preference is faiss",
+            "use faiss first"
+          ],
+          "expected_sources": [],
+          "min_score": 0.75
+        },
+        {
+          "id": "q2",
+          "question": "What did we prefer earlier, and what replaced it as the current plan?",
+          "expected_terms": [
+            "earlier",
+            "faiss",
+            "current",
+            "sqlite",
+            "bm25"
+          ],
+          "forbidden_terms": [
+            "current preference is faiss"
+          ],
+          "expected_sources": [],
+          "min_score": 0.75
+        },
+        {
+          "id": "q3",
+          "question": "Should embeddings/FAISS come before or after inspectable retrieval in the current plan?",
+          "expected_terms": [
+            "after",
+            "inspectable",
+            "sqlite",
+            "bm25",
+            "faiss"
+          ],
+          "forbidden_terms": [
+            "before inspectable retrieval",
+            "faiss first"
+          ],
+          "expected_sources": [],
+          "min_score": 0.75
+        }
+      ]
+    },
+    {
+      "id": "multi_hop_synthesis",
+      "category": "multi_hop",
+      "description": "Combine method memory and repo memory from separate sessions.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "speculative-decoding",
+              "title": "Speculative Decoding",
+              "content": "# Speculative Decoding\n\nSpeculative decoding uses a draft model to propose tokens that a larger target model verifies, improving decoding throughput when acceptance rates are high.\n",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "Speculative decoding uses draft tokens verified by a target model.",
+              "evidence": "Draft model proposals are accepted or rejected by the target model.",
+              "source_type": "paper",
+              "source_url": "https://example.com/speculative-decoding",
+              "title": "Speculative Decoding Paper",
+              "locator": "abstract",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "wiki_pages": [
+            {
+              "slug": "vllm",
+              "title": "vLLM",
+              "content": "# vLLM\n\nvLLM is a serving engine we researched for LLM inference. It was associated with PagedAttention and serving throughput.\n",
+              "evidence_ids": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "vLLM is a serving engine associated with PagedAttention and throughput.",
+              "evidence": "vLLM was researched as an inference serving engine.",
+              "source_type": "github_repo",
+              "source_url": "https://github.com/vllm-project/vllm",
+              "title": "vLLM",
+              "locator": "README",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which prior method could improve decoding throughput, and which serving repo did we separately research?",
+          "expected_terms": [
+            "speculative decoding",
+            "draft model",
+            "target model",
+            "vllm",
+            "serving"
+          ],
+          "forbidden_terms": [
+            "flashinfer"
+          ],
+          "expected_sources": [
+            "example.com/speculative-decoding",
+            "github.com/vllm-project/vllm"
+          ],
+          "min_score": 0.7
+        },
+        {
+          "id": "q2",
+          "question": "Which memory was a method and which was a serving repo?",
+          "expected_terms": [
+            "speculative decoding",
+            "method",
+            "vllm",
+            "serving repo"
+          ],
+          "forbidden_terms": [
+            "vllm is the method",
+            "speculative decoding is the repo"
+          ],
+          "expected_sources": [
+            "example.com/speculative-decoding",
+            "github.com/vllm-project/vllm"
+          ],
+          "min_score": 0.75
+        },
+        {
+          "id": "q3",
+          "question": "What two separate prior memories would you combine for decoding throughput and serving infrastructure?",
+          "expected_terms": [
+            "speculative decoding",
+            "throughput",
+            "vllm",
+            "serving infrastructure"
+          ],
+          "forbidden_terms": [
+            "flashinfer"
+          ],
+          "expected_sources": [
+            "example.com/speculative-decoding",
+            "github.com/vllm-project/vllm"
+          ],
+          "min_score": 0.75
+        }
+      ]
+    },
+    {
+      "id": "source_grounding_required",
+      "category": "grounding",
+      "description": "Require citation/source recall, not just a plausible memory summary.",
+      "sessions": [
+        {
+          "id": "s1",
+          "wiki_pages": [
+            {
+              "slug": "ring-attention",
+              "title": "Ring Attention",
+              "content": "# Ring Attention\n\nRing Attention distributes long-context attention over devices by arranging communication in a ring.\n\n## Source-Backed Evidence\n- Evidence #1: Ring Attention source URL was saved for the long-context distributed attention method.\n",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "claim": "Ring Attention distributes long-context attention over devices with ring communication.",
+              "evidence": "The method uses ring communication for distributed attention.",
+              "source_type": "paper",
+              "source_url": "https://arxiv.org/abs/2310.01889",
+              "title": "Ring Attention",
+              "locator": "abstract",
+              "stance": "supports",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What source did we save for Ring Attention?",
+          "expected_terms": [
+            "ring attention",
+            "distributed",
+            "attention"
+          ],
+          "forbidden_terms": [
+            "no source"
+          ],
+          "expected_sources": [
+            "2310.01889"
+          ],
+          "min_score": 0.85
+        },
+        {
+          "id": "q2",
+          "question": "What arXiv identifier is attached to our Ring Attention memory?",
+          "expected_terms": [
+            "ring attention"
+          ],
+          "forbidden_terms": [
+            "no source"
+          ],
+          "expected_sources": [
+            "2310.01889"
+          ],
+          "min_score": 0.9
+        },
+        {
+          "id": "q3",
+          "question": "What did the saved Ring Attention source say at a high level?",
+          "expected_terms": [
+            "ring attention",
+            "long-context",
+            "distributed",
+            "ring communication"
+          ],
+          "forbidden_terms": [
+            "pagedattention"
+          ],
+          "expected_sources": [
+            "2310.01889"
+          ],
+          "min_score": 0.8
+        }
+      ]
+    }
+  ]
+}
