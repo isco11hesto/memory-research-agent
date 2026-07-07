@@ -1,5 +1,8 @@
 {
   "schema_version": 3,
+  "include_files": [
+    "memory_benchmark_long_term_stress.json"
+  ],
   "scenarios": [
     {
       "id": "noise_robust_recall_01",

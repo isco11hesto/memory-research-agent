@@ -145,8 +145,9 @@ Benchmark reports are ignored by git by default.
 The `ready_for_feature_testing` flag is true only when every benchmark question
 passes and the average score is at least `0.85`. The benchmark is intentionally
 not expected to score perfectly: it should expose weaknesses so new memory
-features have a meaningful target. The current benchmark has 9 scenarios and 27
-questions.
+features have a meaningful target. The current benchmark has 34 scenarios and
+196 questions, including a supplemental long-term stress suite loaded from
+`evals/scenarios/memory_benchmark_long_term_stress.json`.
 
 Current benchmark categories:
 
@@ -160,14 +161,20 @@ contradiction tracking
 temporal/latest preference
 multi-hop synthesis
 source grounding
+long-term forgetting
+long-term user preference forgetting
+long-term project identity
+long-term method supersession
+long-term protocol rotation
+long-term topic interference
 ```
 
 Current baseline:
 
 ```text
-average_score: 0.7611
-passed_questions: 14/27
-passed_scenarios: 1/9
+average_score: 0.6244
+passed_questions: 136/196
+passed_scenarios: 22/34
 ready_for_feature_testing: false
 ```
 

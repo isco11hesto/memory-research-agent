@@ -45,7 +45,12 @@ HEDGING_WORDS = (
 
 def load_scenarios(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as scenario_file:
-        return json.load(scenario_file)["scenarios"]
+        data = json.load(scenario_file)
+
+    scenarios = list(data["scenarios"])
+    for include_file in data.get("include_files", []):
+        scenarios.extend(load_scenarios(path.parent / include_file))
+    return scenarios
 
 
 def average(values: list[float]) -> float:

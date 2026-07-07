@@ -11,9 +11,12 @@ def test_memory_benchmark_harness_runs_and_passes(tmp_path):
     assert report["summary"]["total_scenarios"] >= 20
     assert report["summary"]["total_questions"] >= 100
     assert 0.2 <= report["summary"]["average_weighted_score"] < 0.95
+    assert report["summary"]["average_weighted_score"] < 0.70
     assert "dimension_average_scores" in report["summary"]
     assert "category_dimension_average_scores" in report["summary"]
     assert "scalability_comparisons" in report["summary"]
+    assert "long_term_forgetting" in report["summary"]["category_average_scores"]
+    assert report["summary"]["category_average_scores"]["long_term_forgetting"] == 0.0
     assert report["summary"]["average_efficiency_score"] < 0.7
     assert "temporal_preference" in report["summary"]["dimension_average_scores"]
     assert "efficiency_pair_01" in report["summary"]["scalability_comparisons"]
